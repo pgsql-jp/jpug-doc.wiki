@@ -14,6 +14,25 @@ postgres.xml までは、xhtml版等他の形式に変換される中間形式�
 
 その後、xmllint, xsltproc によりXMLの変換をし、Apache-FOPにより最終的に postgres-A4-fop.pdf が作成されます。
 
+## PDFの作成
+
+doc/src/sgml/ 内で以下のようにすればpdfが作成できます。
+
+```
+$ make postgres-A4-fop.pdf
+```
+
+## 一部の章みのPDFの作成
+
+全体のPDFを作成しようとする時間が掛かるため一部の章だけ作成するには以下のようにします。
+
+必要な章名を指定してビルドします。walの章であれば、wal.sgmlの最初の方に「chapter id="wal"」となっていて、このwalを指定します。
+
+```
+$ make "XSLTPROCFLAGS= --stringparam rootid wal" postgres-A4-fop.pdf
+```
+
+
 ## カスタマイズ対象ファイル
 
 PDFのカスタマイズをする場合は、ほとんど doc/src/sgml/ にある stylesheet-fo.xsl の設定を変更します。これはxsltprocが使用して、DocBookので設定とカスタマイズされた設定から印刷イメージの体裁を入れたFOPで処理出来る形式にします。
