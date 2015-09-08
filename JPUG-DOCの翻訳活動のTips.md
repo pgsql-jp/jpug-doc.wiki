@@ -35,7 +35,7 @@ may do = 「することができる」「してもよい」
 
 does = 「する」
 
-recommend to do 「推奨する」
+recommend to do =「推奨する」
 
 should do = 「するようにする」
 
