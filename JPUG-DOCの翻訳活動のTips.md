@@ -25,7 +25,24 @@ should以下のようにしなければ保証されない、サポートされ�
 避けるべき例)〜しなければなりません。〜すべきです。
 
 参考例) 推奨します。
+<pre>
+　-原文1
+　As with everything that contains valuable data, <productname>PostgreSQL</>databases 
+　should be backed up regularly.
 
+　-訳文例1
+　貴重なデータを全て保存しているため、<productname>PostgreSQL</>データベースは定期的にバックアップすることを推奨します。
+    →バックアップしなければなりません、とすると、バックアップが義務のようになるがそこまで強制の意図はない。
+
+　-原文2
+  At completion of each series of extended-query messages, the frontend
+  should issue a Sync message.
+
+　-訳文例2
+  拡張問い合わせメッセージの一連の流れのそれぞれの終了時、フロントエンド
+  はSyncメッセージを発行することを推奨します。
+　　→Syncしなければならない、とするとSyncしなければbugのようなニュアンスになるが原意はにはそこまでの強意は無い。
+</pre>
 ####議論されたメリングリスト
 [jpug-doc: 4504] should/mustの翻訳
 
