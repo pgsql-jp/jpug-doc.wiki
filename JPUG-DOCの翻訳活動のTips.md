@@ -66,3 +66,7 @@ should do = 「するようにする」
 shall do = 「すべきである」「するものとする」
 
 must do = 「しなければならない」
+####参考2 RFC において要請の程度を示すために用いるキーワード
+RFC2119
+
+https://www.ipa.go.jp/security/rfc/RFC2119JA.html
