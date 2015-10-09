@@ -32,10 +32,9 @@ git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 とすれば指定のフォルダに格納できます。
 
 ###翻訳分科会のwiki(余力があればML)に作業を行うファイルを宣言します。
-･ 9.4予約表
-> http://wiki.postgresql.jp/jpug-doc/index.php?9.4%CD%BD%CC%F3%C9%BD
-
-> basic認証のID/PW は別途MLでおたずねください。
+･ 9.5予約表
+> https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト9.5
+> githubのアカウント取得をお願いします。
 
 翻訳リスト(sgmlリスト)は最初の方が一覧をかいてくれます。
 
