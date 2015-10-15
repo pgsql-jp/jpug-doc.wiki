@@ -1,9 +1,9 @@
 jpug-docでの課題はgithubのIssuesで進めることになりました。本wikidではIssuesに関する情報を記載します。
 
 #Issues運用ルール
--基本的にはissues登録前にはMLで通知する
+- 基本的にはissues登録前にはMLで通知する
 
--些細なTYPO等の報告はIssuesへの直接登録で構わない。
+- 些細なTYPO等の報告はIssuesへの直接登録で構わない。
 
 #フォーマット・サンプル
 ##フォーマット
