@@ -25,7 +25,7 @@ PostgreSQL 文書・書籍関連分科会への参加登録
 ```bash
 git clone git@github.com:{user_name}/jpug-doc.git
 ```
-とすると、おこなったフォルダに、jpug-docのフォルダができます。
+とすると、コマンドを実行したディレクトリに、jpug-docのフォルダができます。
 ```bash
 git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 ```
@@ -36,9 +36,9 @@ git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 > https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト9.5
 > githubのアカウント取得をお願いします。
 
-翻訳リスト(sgmlリスト)は最初の方が一覧をかいてくれます。
+翻訳リスト(sgmlリスト)は最初の方が一覧を書いてくれます。
 
-その横に、名前、ステータス(予約(名前しか書いてない状態)、着手、対応済み、9.3から変更無し(翻訳不要)、マージ済み)
+その横に、名前、ステータス(予約(名前しか書いてない状態)、着手、対応済み、9.4から変更無し(翻訳不要)、マージ済み)
 を記載して、翻訳を行うsgmlのファイルを予約してください。
 
 ### ローカルの作業用ブランチの作成。
@@ -60,6 +60,8 @@ commitは、随時行って頂いて大丈夫です。
 $ :~/jpug-doc (doc_ja_9_5_work1)$ git commit -a
 ```
 一式開発が終了した段階で、コンパイルができるか確認します。
+現在はgithub側でCIが自動的にコンパイルが通るかのチェックをしてくれるため、
+PRを出した後にこれを確認する方法でも問題ありません。
 
 ドキュメントビルド手順
 
