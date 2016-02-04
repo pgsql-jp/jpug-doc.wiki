@@ -14,7 +14,24 @@
 #翻訳に関するTips
 
 ##対訳表を活用しよう
-*内容準備中
+対訳表を用意しています。訳語に迷ったら対訳表を見てみましょう。
+
+###対訳表
+https://github.com/pgsql-jp/taiyaku
+
+##「コマンドhogehoge」と「hogehogeコマンド」
+
+###翻訳方針
+英文で"command hogehoge"と"hogehoge commando"は基本、原文どおりに
+「コマンドhogehoge」、「hogehogeコマンド」翻訳しましょう。
+
+hogehogeの部分がとてもfamiliarなもの、つまり「コマンド」と書かれなくても
+それがコマンドであるとわかる場合は「コマンド」が後でも良いのですが、
+そうでないときは「コマンド」を先に持ってくるべきです。
+
+####議論されたメーリングリスト
+[jpug-doc: 4947] 「コマンドhogehoge」vs「hogehogeコマンド」
+
 
 ##shouldの翻訳について
 
