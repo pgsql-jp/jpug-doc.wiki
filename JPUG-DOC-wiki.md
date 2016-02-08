@@ -3,7 +3,7 @@
 このプロジェクトは[日本PostgreSQLユーザ会](http://www.postgresql.jp/)の[文書・書籍分科会](http://www.postgresql.jp/wg/jpugdoc/)の活動の一つです。<br><br>みなさま、奮ってご参加ください。<BR>
 
 ##初めて参加される方はこちらをご覧ください。
-https://github.com/pgsql-jp/jpug-doc/wiki/JPUG-DOCの翻訳活1動への参加方法(初めての方向け)
+https://github.com/pgsql-jp/jpug-doc/wiki/JPUG-DOCの翻訳活動への参加方法(初めての方向け)
 
 ##関連リポジトリ
 
