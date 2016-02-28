@@ -8,7 +8,7 @@ jpug-docでの課題はgithubのIssuesで進めることになりました。本
 #フォーマット・サンプル
 ##フォーマット
 
-<pre>
+```markdown
 ## 重要度: ●
 
 ## 背景
@@ -17,17 +17,18 @@ jpug-docでの課題はgithubのIssuesで進めることになりました。本
 
 ## 解決方法
 
-##注意点
+## 注意点
 
-</pre>
+```
 
 ##サンプル
-<pre>
+```markdown
 ## 重要度: 中
 
 ## 背景
 
-https://github.com/pgsql-jp/jpug-doc/ には、本家のREADMEが表示されているが、日本語ドキュメントの説明が表示されている方が望ましい。
+https://github.com/pgsql-jp/jpug-doc/ には、本家のREADMEが表示されているが、
+日本語ドキュメントの説明が表示されている方が望ましい。
 
 ## 問題点
 
@@ -38,4 +39,4 @@ https://github.com/pgsql-jp/jpug-doc/ には、本家のREADMEが表示されて
 
 README.mdを用意してソースコードのトップに追加する。
 
-</pre>
+```
