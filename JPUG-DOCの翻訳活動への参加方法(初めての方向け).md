@@ -14,11 +14,11 @@ PostgreSQL 文書・書籍関連分科会への参加登録
 
 ## 翻訳作業のながれ
 ### githubの基本的な利用手順
-･github(https://github.com/)に自分のアカウントを作成します。
+･github(https://github.com/ )に自分のアカウントを作成します。
 
-･jpugのpgsql-jp githubの　(https://github.com/pgsql-jp/jpug-doc )をforkします
+･jpugのpgsql-jp github　(https://github.com/pgsql-jp/jpug-doc )をforkします
 
-･自分のレポジトリに https://github.com/{user_name}/jpug-doc ができてるのでこちらをcloneします
+･自分のレポジトリに https://github.com/{user_name}/jpug-doc ができているのでこちらをcloneします
 
 ### 自分のマシンへ、git clone。
 [local]
