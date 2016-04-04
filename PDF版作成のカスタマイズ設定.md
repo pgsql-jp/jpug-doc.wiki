@@ -38,7 +38,8 @@ $ make "XSLTPROCFLAGS= --stringparam rootid wal" postgres-A4-fop.pdf
 ## カスタマイズ対象ファイル
 
 PDFのカスタマイズをする場合は、ほとんど doc/src/sgml/ にある stylesheet-fo.xsl の設定を変更します。これはxsltprocが使用して、DocBookので設定とカスタマイズされた設定から印刷イメージの体裁を入れたFOPで処理出来る形式にします。
-最終的にPDFで使用されるフォントについては、fop.xconf に設定を書きます(本家には入ってませんが、日本語マニュアルのレポジトリには含まれています）。 
+
+最終的にPDFで使用されるフォントについては、fop-font.shの実行によりfop.xconfが作成されます。(本家には入ってませんが、日本語マニュアルのレポジトリには含まれています）。 
 
 stylesheet-fo.xsl は DocBook の設定ファイルになっていて、Docbookのxsl(例:/usr/share/xml/docbook/stylesheet/docbook-xsl/fo)を stylesheet-fo.xsl で上書き変更するように設定します。
 
@@ -75,68 +76,27 @@ java -cp /usr/share/java/fop.jar org.apache.fop.tools.fontlist.FontListMain -c f
 
 ## 日本語版推奨項目
 
-### 行間
-日本語では行間を広げたほうが見やすいと言われています。よく使用される設定は1.5倍です。以下で設定します。
-```
-<xsl:param name="line-height">150%</xsl:param>
-```
-
-### ワードラップ
-改行後の「。」の後の余分なスペースを取り除く。
-```
-<xsl:attribute-set name="root.properties">
-  <xsl:attribute name="linefeed-treatment">ignore</xsl:attribute>
-</xsl:attribute-set>
-```
-root.propertiesで全体的に指定します。日本語マニュアルでは、途中で改行を入れている場合があり、HTMLの時にはスペース1つになるだけですが、PDF版では不自然に空いたスペースになる場合があり、それを取り除きます。
-
-### 日本語フォントの補完
-
-DocBookで、イタリックフォントが使用される場合がありますが、指定するフォントにより日本語フォントにイタリックが無く代替として下付き文字が使用されることがあります。
-
-fop.xconfは auto-detect を入れておけば自動でフォントを探すように出来ますが、無いフォントの代替を指定するように以下のようにフォント設定を入れます。
-```
-<auto-detect/>
-  <font metrics-url="TakaoExGothic.xml" kerning="yes" embed-url="/usr/share/fonts/truetype/takao-gothic/TakaoExGothic.ttf">
-   <font-triplet name="TakaoExGothic" style="italic" weight="normal"/>
-   <font-triplet name="TakaoExGothic" style="italic" weight="bold"/>
-  </font>
-  <font metrics-url="TakaoGothic.xml" kerning="yes" embed-url="/usr/share/fonts/truetype/takao-gothic/TakaoGothic.ttf">
-   <font-triplet name="TakaoGothic" style="italic" weight="normal"/>
-   <font-triplet name="TakaoGothic" style="italic" weight="bold"/>
-  </font>
-```
-
-/usr/share/fonts/truetype/takao-gothic/TakaoExGothic.ttf は実際のフォントのパスを指定します。
-そしてTakaoExGothic.xmlを以下のようにして作成します。
-
-fop-ttfreaderコマンドがある場合
-```
-$ fop-ttfreader /usr/share/fonts/truetype/takao-gothic/TakaoExGothic.ttf TakaoExGothic.xml
-```
-
-fop-ttfreaderコマンドがない場合(fop.jar等のパスを環境により変更して下さい)
-```
-$ java -cp /usr/share/java/fop.jar org.apache.fop.fonts.apps.TTFReader -ttcname "TakaoExGothic" /usr/share/fonts/truetype/takao-gothic/TakaoExGothic.ttf TakaoExGothic.xml
-```
-
-## 見栄えの変更
-
 ### 本文インデント
 本文のインデントを0に設定。DocBookでは見出しにぶら下がるように本文がインデントされますが、全体的に右に寄って表示されてしまうので、それを止めます。
 ```
 <xsl:param name="body.start.indent">0</xsl:param>
 ```
 
+### 行間
+日本語では行間を広げたほうが見やすいと言われています。よく使用される設定は1.5倍です。以下で設定します。
+```
+<xsl:param name="line-height">150%</xsl:param>
+```
+
 ### テーブル(表)のフォント指定
 テーブル(表)のフォントサイズを80%に設定。表の個別の幅の調整が難しいため、日本語にすると特に、はみ出すことが多くなります。
 はみ出しを少し軽減するためにフォントを小さくします。
 ```
-<xsl:attribute-set name="table.table.properties">
-  <xsl:attribute name="font-size">
-    <xsl:value-of select="$body.font.master * 0.8"/>
-    <xsl:text>pt</xsl:text>
-  </xsl:attribute>
+<xsl:attribute-set name="table.properties" use-attribute-sets="normal.para.spacing">
+  <xsl:attribute name="font-size">80%</xsl:attribute>
+  <xsl:attribute name="wrap-option">wrap</xsl:attribute>
+  <xsl:attribute name="text-align">left</xsl:attribute>
+  <xsl:attribute name="white-space-treatment">ignore</xsl:attribute>
 </xsl:attribute-set>
 ```
 
@@ -146,8 +106,8 @@ $ java -cp /usr/share/java/fop.jar org.apache.fop.fonts.apps.TTFReader -ttcname 
 ```
 <xsl:attribute-set name="nongraphical.admonition.properties">
   <xsl:attribute name="border">1pt solid blue</xsl:attribute>
-  <xsl:attribute name="padding">5pt</xsl:attribute>
-  <xsl:attribute name="background-color">#EFEFEF</xsl:attribute>
+  <xsl:attribute name="padding">10pt</xsl:attribute>
+  <xsl:attribute name="background-color">#FCFCFC</xsl:attribute>
 </xsl:attribute-set>
 ```
 
@@ -158,6 +118,8 @@ $ java -cp /usr/share/java/fop.jar org.apache.fop.fonts.apps.TTFReader -ttcname 
 <xsl:param name="shade.verbatim">1</xsl:param>
 <xsl:attribute-set name="shade.verbatim.style">
   <xsl:attribute name="border">1pt solid black</xsl:attribute>
+  <xsl:attribute name="margin-left">0</xsl:attribute>
+  <xsl:attribute name="margin-right">0</xsl:attribute>
   <xsl:attribute name="padding">5pt</xsl:attribute>
   <xsl:attribute name="background-color">#EFEFEF</xsl:attribute>
 </xsl:attribute-set>
@@ -175,73 +137,20 @@ $ java -cp /usr/share/java/fop.jar org.apache.fop.fonts.apps.TTFReader -ttcname 
 </xsl:attribute-set>
 ```
 
-## 最終的な追加設定
+### 見出しと本文のスペース調整
 
-stylesheet-fo.xsl
-```
-+<xsl:param name="l10n.gentext.default.language">ja</xsl:param>
-+<xsl:param name="hyphenate">false</xsl:param>
-+<xsl:param name="body.start.indent">0</xsl:param>
-+<xsl:param name="line-height">150%</xsl:param>
-+
-+<xsl:param name="title.font.family" select="'YuGothic,Meiryo,MS-PGothic,Hiragino Kaku Gothic ProN,TakaoExGothic'"/>
-+<xsl:param name="body.font.family" select="'YuMincho,Meiryo,MS-PMincho,Hiragino Mincho ProN,TakaoExMincho'"/>
-+<xsl:param name="monospace.font.family" select="'Osaka-mono,MS-Gothic,TakaoGothic'"/>
-+<xsl:param name="symbol.font.family" select="'Osaka-mono,MS-Gothic,TakaoExGothic'"/>
-+<xsl:param name="dingbat.font.family" select="'YuGothic,Meiryo,MS-PGothic,Hiragino Kaku Gothic ProN,TakaoExGothic'"/>
-+<xsl:param name="sans.font.family" select="'YuGothic,Meiryo,MS-PGothic,Hiragino Kaku Gothic ProN,TakaoExMincho'"/>
-+
-+<xsl:attribute-set name="root.properties">
-+  <xsl:attribute name="linefeed-treatment">ignore</xsl:attribute>
-+</xsl:attribute-set>
-+
-+<xsl:attribute-set name="table.table.properties">
-+  <xsl:attribute name="font-size">
-+    <xsl:value-of select="$body.font.master * 0.8"/>
-+    <xsl:text>pt</xsl:text>
-+  </xsl:attribute>
-+</xsl:attribute-set>
-+
-+<xsl:attribute-set name="nongraphical.admonition.properties">
-+  <xsl:attribute name="border">1pt solid blue</xsl:attribute>
-+  <xsl:attribute name="padding">5pt</xsl:attribute>
-+  <xsl:attribute name="background-color">#EFEFEF</xsl:attribute>
-+</xsl:attribute-set>
-+
-+<xsl:param name="shade.verbatim">1</xsl:param>
-+<xsl:attribute-set name="shade.verbatim.style">
-+  <xsl:attribute name="border">1pt solid black</xsl:attribute>
-+  <xsl:attribute name="padding">5pt</xsl:attribute>
-+  <xsl:attribute name="background-color">#EFEFEF</xsl:attribute>
-+</xsl:attribute-set>
-+
-+<xsl:attribute-set name="xref.properties">
-+  <xsl:attribute name="color">blue</xsl:attribute>
-+</xsl:attribute-set>
-+<xsl:attribute-set name="simple.xlink.properties">
-+  <xsl:attribute name="color">blue</xsl:attribute>
-+</xsl:attribute-set>
-+
-```
+見出しと本文のスペースを調整して同じブロックに見えるように変更してます。
+また見出しの色を設定してます。
 
-fop.xconf
 ```
-<?xml version="1.0" ?>
-<fop version="1.0">
-  <renderers>
-    <renderer mime="application/pdf">
-      <fonts>
-        <auto-detect/>
-        <font metrics-url="TakaoExGothic.xml" kerning="yes" embed-url="/usr/share/fonts/truetype/takao-gothic/TakaoExGothic.ttf">
-	  <font-triplet name="TakaoExGothic" style="italic" weight="normal"/>
-	  <font-triplet name="TakaoExGothic" style="italic" weight="bold"/>
-        </font>
-        <font metrics-url="TakaoGothic.xml" kerning="yes" embed-url="/usr/share/fonts/truetype/takao-gothic/TakaoGothic.ttf">
-	  <font-triplet name="TakaoGothic" style="italic" weight="normal"/>
-	  <font-triplet name="TakaoGothic" style="italic" weight="bold"/>
-        </font>
-      </fonts>
-    </renderer>
-  </renderers>
-</fop>
+<xsl:attribute-set name="section.title.properties">
+  <xsl:attribute name="line-height">30pt</xsl:attribute>
+  <xsl:attribute name="color"><xsl:value-of select="$title.color"/></xsl:attribute>
+  <xsl:attribute name="space-before.minimum">0.5em</xsl:attribute>
+  <xsl:attribute name="space-before.optimum">1.2em</xsl:attribute>
+  <xsl:attribute name="space-before.maximum">1.4em</xsl:attribute>
+  <xsl:attribute name="space-after.minimum">0.1em</xsl:attribute>
+  <xsl:attribute name="space-after.optimum">0.1em</xsl:attribute>
+  <xsl:attribute name="space-after.maximum">0.1em</xsl:attribute>
+</xsl:attribute-set>
 ```
