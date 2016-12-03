@@ -102,3 +102,7 @@ must do = 「しなければならない」
 RFC2119
 
 https://www.ipa.go.jp/security/rfc/RFC2119JA.html
+
+#docbookのURLはこちら
+
+http://tdg.docbook.org/tdg/4.5/docbook.html
