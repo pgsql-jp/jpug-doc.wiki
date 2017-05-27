@@ -6,9 +6,11 @@ JPUGの翻訳は、SGMLなどを利用しているために若干癖がありま
 
 ### MLに加入する
 PostgreSQL 文書・書籍関連分科会への参加登録
-* https://www.postgresql.jp/wg/jpugdoc/pg721doc/postgresql-658766f830fb66f87c4d95a29023520679d14f1a3078306e53c252a0767b9332
 
-よりjpug-docのMLに参加してください、翻訳に関する多くの議論はこちらのML上で行われています。
+参加方法：文書・書籍関連分科会のメーリングリストに登録してください。メーリングリストに登録することによって、
+文書・書籍関連分科会、および分科会の各種活動に参加登録することができます。
+
+以下のURLよりjpug-docのMLに参加してください、翻訳に関する多くの議論はこちらのML上で行われています。
 
 * https://ml.postgresql.jp/mailman/listinfo/jpug-doc/
 
