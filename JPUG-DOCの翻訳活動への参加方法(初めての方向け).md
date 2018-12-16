@@ -75,6 +75,10 @@ PRを出した後にこれを確認する方法でも問題ありません。
 
 を参考に、sgmlからhtmlを生成します。
 
+### githubでpull request
+
+### 方法その１
+
 doc_ja_9_5(トピックブランチ) にコミットをマージします。 squash オプション付きでマージする流れにすると、開発中に安心して随時コミットができ、不要なコミットログを残さなくてすみます。
 ```bash
  git checkout -b doc_ja_9_5_work1
@@ -85,20 +89,21 @@ doc_ja_9_5(トピックブランチ) にコミットをマージします。 squ
  git merge --squash doc_ja_9_5_work1
  git commit -a -m "xxxx.sgmlのファイルを翻訳" // doc_ja_9_5のブランチです。
 ```
-### 自分のgithubにpushします。
+
+自分のgithubにpushします。
 ```bash
 git push origin doc_ja_9_5
 ```
-### githubのサイトから、pgsql-jpにpull requestをおこないます。
+githubのサイトから、pgsql-jpにpull requestをおこないます。
 
-### あるいは、作業用ブランチを自分のgithubにpushして
+#### 方法その２
+
+あるいは、ローカルではdoc_ja_9_5(トピックブランチ)にマージせず、作業用ブランチを自分のgithubにpushして
 ```bash
 git push origin doc_ja_9_5_work1
 ```
-
-### それをgithubのサイトから、pgsql-jpにpull requestをおこないます。
-
-という順でもよいでしょう。
+それをgithubのサイトから、pgsql-jpにpull requestをおこなうという順でもよいでしょう。
+修正部分について他の人の作業とのマージが不要ならこちらが簡単です。
 
 ### 作業報告
 この後、MLの方にプルリクしたファイルと査読依頼のメールをだします。査読の調整はML上でおこないます。
