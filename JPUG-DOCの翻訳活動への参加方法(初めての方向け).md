@@ -94,7 +94,7 @@ doc_ja_9_5(トピックブランチ) にコミットをマージします。 squ
 ```bash
 git push origin doc_ja_9_5
 ```
-githubのサイトから、pgsql-jpにpull requestをおこないます。
+githubのサイトから、pgsql-jp/jpug-docにpull requestをおこないます。
 
 #### 方法その２
 
@@ -102,7 +102,7 @@ githubのサイトから、pgsql-jpにpull requestをおこないます。
 ```bash
 git push origin doc_ja_9_5_work1
 ```
-それをgithubのサイトから、pgsql-jpにpull requestをおこなうという順でもよいでしょう。
+それをgithubのサイトから、pgsql-jp/jpug-docにpull requestをおこなうという順でもよいでしょう。
 修正部分について他の人の作業とのマージが不要ならこちらが簡単です。
 
 ### 作業報告
