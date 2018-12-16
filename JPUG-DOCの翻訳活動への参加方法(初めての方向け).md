@@ -91,6 +91,15 @@ git push origin doc_ja_9_5
 ```
 ### githubのサイトから、pgsql-jpにpull requestをおこないます。
 
+### あるいは、作業用ブランチを自分のgithubにpushして
+```bash
+git push origin doc_ja_9_5_work1
+```
+
+### それをgithubのサイトから、pgsql-jpにpull requestをおこないます。
+
+という順でもよいでしょう。
+
 ### 作業報告
 この後、MLの方にプルリクしたファイルと査読依頼のメールをだします。査読の調整はML上でおこないます。
 
