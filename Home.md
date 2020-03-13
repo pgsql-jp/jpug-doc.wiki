@@ -8,6 +8,7 @@ https://github.com/pgsql-jp/jpug-doc/wiki/JPUG-DOCの翻訳活動への参加方
 ## 関連リポジトリ
 
 * 対訳表
+
 本プロジェクトの公式対訳表です。
 
 https://github.com/pgsql-jp/taiyaku
