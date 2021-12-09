@@ -124,7 +124,7 @@ $:~/jpug-doc (doc_ja_9_5)$ git remote -v
  origin	git@github.com:user_name/jpug-doc.git (fetch)
  origin	git@github.com:user_name/jpug-doc.git (push)
 $:git pull jpug {branch_name}
-$:git commit -a -m 'marge'
+$:git commit -a -m 'merge'
 $:git push origin {branch_name}
 ```
 
