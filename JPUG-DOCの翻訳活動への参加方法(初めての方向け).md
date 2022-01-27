@@ -34,8 +34,8 @@ git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 とすれば指定のフォルダに格納できます。
 
 ### 翻訳分科会のwiki(余力があればML)に作業を行うファイルを宣言します。
-･ 12予約表
-> https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト12
+･ 14予約表
+> https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト14.0
 >
 > githubのアカウント取得をお願いします。
 
