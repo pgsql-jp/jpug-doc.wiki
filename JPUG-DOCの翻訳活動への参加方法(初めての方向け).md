@@ -50,9 +50,9 @@ git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 ブランチを作成して、作成したブランチに移動
 ```bash
 $ :git checkout -b {ローカルブランチ名}
-$ :~/jpug-doc (doc_ja_9_5)$ git branch
- doc_ja_9_5
-* doc_ja_9_5_work1
+$ :~/jpug-doc (doc_ja_14)$ git branch
+ doc_ja_14
+* doc_ja_14_work1
 ```
 
 ### 作業ブランチで、翻訳作業をします。
@@ -60,7 +60,7 @@ $ :~/jpug-doc (doc_ja_9_5)$ git branch
 commitは、随時行って頂いて大丈夫です。
 
 ```bash
-$ :~/jpug-doc (doc_ja_9_5_work1)$ git commit -a
+$ :~/jpug-doc (doc_ja_14_work1)$ git commit -a
 ```
 一式開発が終了した段階で、コンパイルができるか確認します。
 現在はgithub側でCIが自動的にコンパイルが通るかのチェックをしてくれるため、
@@ -80,28 +80,28 @@ PRを出した後にこれを確認する方法でも問題ありません。
 
 #### 方法その１
 
-doc_ja_9_5(トピックブランチ) にコミットをマージします。 squash オプション付きでマージする流れにすると、開発中に安心して随時コミットができ、不要なコミットログを残さなくてすみます。
+doc_ja_14(トピックブランチ) にコミットをマージします。 squash オプション付きでマージする流れにすると、開発中に安心して随時コミットができ、不要なコミットログを残さなくてすみます。
 ```bash
- git checkout -b doc_ja_9_5_work1
+ git checkout -b doc_ja_14_work1
  修正作業...
  git commit -a -m "commit message" 
  git commit -a -m "commit message2" 
- git checkout doc_ja_9_5
- git merge --squash doc_ja_9_5_work1
- git commit -a -m "xxxx.sgmlのファイルを翻訳" // doc_ja_9_5のブランチです。
+ git checkout doc_ja_14
+ git merge --squash doc_ja_14_work1
+ git commit -a -m "xxxx.sgmlのファイルを翻訳" // doc_ja_14のブランチです。
 ```
 
 自分のgithubにpushします。
 ```bash
-git push origin doc_ja_9_5
+git push origin doc_ja_14
 ```
 githubのサイトから、pgsql-jp/jpug-docにpull requestをおこないます。
 
 #### 方法その２
 
-あるいは、ローカルではdoc_ja_9_5(トピックブランチ)にマージせず、作業用ブランチを自分のgithubにpushして
+あるいは、ローカルではdoc_ja_14(トピックブランチ)にマージせず、作業用ブランチを自分のgithubにpushして
 ```bash
-git push origin doc_ja_9_5_work1
+git push origin doc_ja_14_work1
 ```
 それをgithubのサイトから、pgsql-jp/jpug-docにpull requestをおこなうという順でもよいでしょう。
 修正部分について他の人の作業とのマージが不要ならこちらが簡単です。
@@ -118,7 +118,7 @@ git push origin doc_ja_9_5_work1
 ```bash
 cd jpug-doc
 $:git remote add jpug git@github.com:pgsql-jp/jpug-doc.git 　// pgsql-jpのremoteを追加。
-$:~/jpug-doc (doc_ja_9_5)$ git remote -v
+$:~/jpug-doc (doc_ja_14)$ git remote -v
  jpug	git@github.com:pgsql-jp/jpug-doc.git (fetch)
  jpug	git@github.com:pgsql-jp/jpug-doc.git (push)
  origin	git@github.com:user_name/jpug-doc.git (fetch)
