@@ -21,7 +21,7 @@ postgres.xml までは、xhtml版等他の形式に変換される中間形式�
 doc/src/sgml/ 内で以下のようにすればpdfが作成できます。
 
 ```
-$ make postgres-A4-fop.pdf
+$ make postgres-A4.pdf
 ```
 
 ## 一部の章みのPDFの作成
@@ -31,7 +31,7 @@ $ make postgres-A4-fop.pdf
 必要な章名を指定してビルドします。walの章であれば、wal.sgmlの最初の方に「chapter id="wal"」となっていて、このwalを指定します。
 
 ```
-$ make "XSLTPROCFLAGS= --stringparam rootid wal" postgres-A4-fop.pdf
+$ make "XSLTPROCFLAGS= --stringparam rootid wal" postgres-A4.pdf
 ```
 
 
