@@ -39,8 +39,6 @@ $ make "XSLTPROCFLAGS= --stringparam rootid wal" postgres-A4.pdf
 
 PDFのカスタマイズをする場合は、ほとんど doc/src/sgml/ にある stylesheet-fo.xsl の設定を変更します。これはxsltprocが使用して、DocBookので設定とカスタマイズされた設定から印刷イメージの体裁を入れたFOPで処理出来る形式にします。
 
-最終的にPDFで使用されるフォントについては、fop-font.shの実行によりfop.xconfが作成されます。(本家には入ってませんが、日本語マニュアルのレポジトリには含まれています）。 
-
 stylesheet-fo.xsl は DocBook の設定ファイルになっていて、Docbookのxsl(例:/usr/share/xml/docbook/stylesheet/docbook-xsl/fo)を stylesheet-fo.xsl で上書き変更するように設定します。
 
 DocBookのカスタマイズ項目全てを説明は出来ないので、本家からの変更点を説明します。
@@ -56,6 +54,7 @@ DocBookのカスタマイズ項目全てを説明は出来ないので、本家�
 ```
 
 ### 日本語フォントの設定
+
 一応Mac,Windows,Linux(Ubuntu)用のいくつかのフォントを指定しています。先に指定した順から見つかったフォントが使用されます。（このフォントを入れたほうが良いというフォントがありましたら教えて下さい）
 title は見出し、bodyが本文、monospaceはコード等の固定長フォントを指定しています。symbolはキーワードのような修飾になっている時に使用されるようです。dingbatとsansは日本語マニュアルでは使用されていないようですが、もし指定された時のためにあらかじめ入れています。
 ```
