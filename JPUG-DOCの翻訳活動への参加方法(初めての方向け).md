@@ -2,27 +2,17 @@ JPUGの翻訳は、SGMLなどを利用しているために若干癖がありま
 こちらで翻訳の手順の理解の一役になればと思います。
 こちらの解説は、unix系及びmacをベースに説明させて頂いています。
 
-## 文書・書籍関連分科会への参加の仕方
-
-### MLに加入する
-PostgreSQL 文書・書籍関連分科会への参加登録
-
-参加方法：文書・書籍関連分科会のメーリングリストに登録してください。メーリングリストに登録することによって、
-文書・書籍関連分科会、および分科会の各種活動に参加登録することができます。
-
-以下のURLよりjpug-docのMLに参加してください、翻訳に関する多くの議論はこちらのML上で行われています。
-
-* https://ml.postgresql.jp/mailman/listinfo/jpug-doc/
-
 ## 翻訳作業のながれ
 ### githubの基本的な利用手順
-･github(https://github.com/ )に自分のアカウントを作成します。
 
-･jpugのpgsql-jp github　(https://github.com/pgsql-jp/jpug-doc )をforkします
+･ github(https://github.com/ )に自分のアカウントを作成します。
 
-･自分のレポジトリに https://github.com/{user_name}/jpug-doc ができているのでこちらをcloneします
+･ jpugのpgsql-jp github　(https://github.com/pgsql-jp/jpug-doc )をforkします
+
+･ 自分のレポジトリに https://github.com/{user_name}/jpug-doc ができているのでこちらをcloneします
 
 ### 自分のマシンへ、git clone。
+
 [local]
 ```bash
 git clone git@github.com:{user_name}/jpug-doc.git
@@ -33,9 +23,10 @@ git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 ```
 とすれば指定のフォルダに格納できます。
 
-### 翻訳分科会のwiki(余力があればML)に作業を行うファイルを宣言します。
-･ 15予約表
-> https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト15.0
+### 翻訳分科会のwikiに作業を行うファイルを宣言します。
+
+･ 17予約表
+> https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト17.0
 >
 > githubのアカウント取得をお願いします。
 
@@ -50,9 +41,9 @@ git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 ブランチを作成して、作成したブランチに移動
 ```bash
 $ :git checkout -b {ローカルブランチ名}
-$ :~/jpug-doc (doc_ja_15)$ git branch
- doc_ja_15
-* doc_ja_15_work1
+$ :~/jpug-doc (doc_ja_17)$ git branch
+ doc_ja_17
+* doc_ja_17_work1
 ```
 
 ### 作業ブランチで、翻訳作業をします。
@@ -60,7 +51,7 @@ $ :~/jpug-doc (doc_ja_15)$ git branch
 commitは、随時行って頂いて大丈夫です。
 
 ```bash
-$ :~/jpug-doc (doc_ja_15_work1)$ git commit -a
+$ :~/jpug-doc (doc_ja_17_work1)$ git commit -a
 ```
 一式開発が終了した段階で、コンパイルができるか確認します。
 現在はgithub側でCIが自動的にコンパイルが通るかのチェックをしてくれるため、
@@ -80,45 +71,39 @@ PRを出した後にこれを確認する方法でも問題ありません。
 
 #### 方法その１
 
-doc_ja_15(トピックブランチ) にコミットをマージします。 squash オプション付きでマージする流れにすると、開発中に安心して随時コミットができ、不要なコミットログを残さなくてすみます。
+doc_ja_17(トピックブランチ) にコミットをマージします。 squash オプション付きでマージする流れにすると、開発中に安心して随時コミットができ、不要なコミットログを残さなくてすみます。
 ```bash
- git checkout -b doc_ja_15_work1
+ git checkout -b doc_ja_17_work1
  修正作業...
  git commit -a -m "commit message" 
  git commit -a -m "commit message2" 
- git checkout doc_ja_15
- git merge --squash doc_ja_15_work1
- git commit -a -m "xxxx.sgmlのファイルを翻訳" // doc_ja_15のブランチです。
+ git checkout doc_ja_17
+ git merge --squash doc_ja_17_work1
+ git commit -a -m "xxxx.sgmlのファイルを翻訳" // doc_ja_17のブランチです。
 ```
 
 自分のgithubにpushします。
 ```bash
-git push origin doc_ja_15
+git push origin doc_ja_17
 ```
 githubのサイトから、pgsql-jp/jpug-docにpull requestをおこないます。
 
 #### 方法その２
 
-あるいは、ローカルではdoc_ja_15(トピックブランチ)にマージせず、作業用ブランチを自分のgithubにpushして
+あるいは、ローカルではdoc_ja_17(トピックブランチ)にマージせず、作業用ブランチを自分のgithubにpushして
 ```bash
-git push origin doc_ja_15_work1
+git push origin doc_ja_17_work1
 ```
 それをgithubのサイトから、pgsql-jp/jpug-docにpull requestをおこなうという順でもよいでしょう。
 修正部分について他の人の作業とのマージが不要ならこちらが簡単です。
 
-### 作業報告
-この後、MLの方にプルリクしたファイルと査読依頼のメールをだします。査読の調整はML上でおこないます。
-
-査読にて修正点がある婆は、上記の作業を繰り返して、修正していきます。
-
-同時にwikiの予約表の方も更新していってください。
-
 ### 他者の翻訳のとりこみ
+
 都度都度、pgsql-jpのほうから、他の方の修正を取り込んでおいてください。
 ```bash
 cd jpug-doc
 $:git remote add jpug git@github.com:pgsql-jp/jpug-doc.git 　// pgsql-jpのremoteを追加。
-$:~/jpug-doc (doc_ja_15)$ git remote -v
+$:~/jpug-doc (doc_ja_17)$ git remote -v
  jpug	git@github.com:pgsql-jp/jpug-doc.git (fetch)
  jpug	git@github.com:pgsql-jp/jpug-doc.git (push)
  origin	git@github.com:user_name/jpug-doc.git (fetch)
@@ -175,13 +160,10 @@ CDATA[]内でコメント化してもhtmlに変換した時に原文がそのま
 ]]>
 ```
 ## Ｑ＆Ａ
-･ ドキュメントの文字コードはなぜEUC-JPなのですか
-> 歴史的事情により(主にSGMLのコンパイルが通るか)EUC-JPにしておくと文字化け等をふくめ環境構築がしやすかったためにそうなっています。現在UTF-8に切り替える準備をおこなっておりますので、もうすこしEUC-JPでお願いします。
 
-> ※(2015.04.30 追記) 9.4.1の翻訳分から、UTF-8にGITのレポジトリは切り替わっておりますのでこの部分の情報は過去のお話となります。
 
 ･ 翻訳で困った場合
-> MLに質問をなげてください。
+> slackに質問をなげてください。
 
 ･ コンパイルが通らない場合
 > 閉じられていないタグがないか、不必要なTABがないか確認する。
@@ -193,7 +175,7 @@ $: grep -r 'transaction' ./
 ```
 
 ･ 新しい単語で過去に例がない
-> MLで相談してください。基本的にはなにかしら翻訳をする方向性で、良い訳がないばあいそのまま読みのカタカナ表記でいく事が多いです。
+> slackで相談してください。基本的にはなにかしら翻訳をする方向性で、良い訳がないばあいそのまま読みのカタカナ表記でいく事が多いです。
 
 ･ バックパッチは行わないの？
 > 運営上、「バックパッチは行わない」という明示的なきまりはなく、作業量てきに手が回らない及び、検索エンジンが適切なバージョンのページを指示してくれない(現在は同一の別ページがあればそちらへのリンクも表示してくれるので少し緩和しています)などの理由から、最新版のみを追っかける状況となっています。
