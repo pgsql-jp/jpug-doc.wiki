@@ -25,8 +25,8 @@ git clone git@github.com:{user_name}/jpug-doc.git {folder_name}
 
 ### 翻訳分科会のwikiに作業を行うファイルを宣言します。
 
-･ 17予約表
-> https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト17.0
+･ 17.5予約表
+> https://github.com/pgsql-jp/jpug-doc/wiki/ドキュメント翻訳担当リスト17.5
 >
 > githubのアカウント取得をお願いします。
 
