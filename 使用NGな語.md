@@ -24,7 +24,7 @@ make: *** [Makefile:294: check-ng] エラー 1
 
 ## NGな語の登録
 
-プロジェクト内で合意がとれたら、トップディレクトリの[.ng.list](https://github.com/pgsql-jp/jpug-doc/blob/doc_ja_15/.ng.list)に追加します。
+プロジェクト内で合意がとれたら、トップディレクトリの[.ng.list](https://github.com/pgsql-jp/jpug-doc/blob/doc_ja_18/.ng.list)に追加します。
 `git grep`の正規表現にマッチする語がNGになります。実際には以下のコマンドが実行されます。
 
 ```console
